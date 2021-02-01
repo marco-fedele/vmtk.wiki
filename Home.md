@@ -11,8 +11,8 @@ sudo apt install gcc cmake cmake-curses-gui git libgsl-dev libeigen3-dev libxt-d
 Download and install anaconda for Linux from [this link](https://www.anaconda.com/distribution/#download-section).
 
 ## vmtk
-Save [this bash script](files/install_vmtk.sh "install_vmtk.sh") as `install-vmtk.sh` and, optionally editing the first lines, run it with the command:
-``source install-vmtk.sh``.
+Save [this bash script](files/install_vmtk.sh "install_vmtk.sh") as `install_vmtk.sh` and, optionally editing the first lines, run it with the command:
+``source install_vmtk.sh``.
 This will create a conda environment named _vmtk_ and will add the alias ``loadvmtk`` to your _.bashrc_ file to configure your shell to use vmtk.
 
 Each time you want to use vmtk on a new shell it is sufficient to run the command ``loadvmtk`` and all the vmtk scripts will be available from any locations.

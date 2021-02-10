@@ -1,20 +1,16 @@
 #!/bin/bash
 
-# define your veriables
-VMTK_SRC=~/vmtk-marcofedele
-VMTK_BUILD=~/vmtk-marcofedele-build
-VMTK_REMOTE=origin
-VMTK_BRANCH=master
-VMTK_CONDA_ENV=vmtk
-N_PROC=2
-BASH_ALIASES=~/.bashrc     # path to your .bash_aliases or .bashrc
+# optionally modify the following variables
+VMTK_SRC=~/vmtk-marcofedele         # path where to clone the github repo
+VMTK_BUILD=~/vmtk-marcofedele-build # path where to build vmtk (not nested in VMTK_SRC)
+VMTK_CONDA_ENV=vmtk                 # the name of the conda env created for vmtk installation
+VMTK_REMOTE=origin		    # remote name
+VMTK_BRANCH=master                  # branch of the git repo
+N_PROC=2                            # number of cores to be used for the compilation
+BASH_ALIASES=~/.bashrc              # path to .bash_aliases or .bashrc where to create the alias loadvmtk
 
 
-# create and activate conva environment
-conda install anaconda-client
-conda update conda anaconda-client
-conda config --set restore_free_channel true
-conda create -n ${VMTK_CONDA_ENV} python=3.6 numpy joblib
+# activate conva environment
 conda activate ${VMTK_CONDA_ENV}
 
 # update or clone vmtk-private
@@ -42,10 +38,9 @@ ALIAS_LOAD_VMTK="conda activate ${VMTK_CONDA_ENV} && source ${VMTK_BUILD}/Instal
 echo "" >> ${BASH_ALIASES}
 echo "# vmtk" >> ${BASH_ALIASES}
 echo "alias load${VMTK_CONDA_ENV}='${ALIAS_LOAD_VMTK}'" >> ${BASH_ALIASES}
-alias load${VMTK_CONDA_ENV}="${ALIAS_LOAD_VMTK}"
 
-# load vmtk env and set vmtk not to build VTK and ITK each time
-load${VMTK_CONDA_ENV}
+# set vmtk not to build VTK and ITK each time and build again only vmtk
+source ${VMTK_BUILD}/Install/vmtk_env.sh
 cmake -DUSE_SYSTEM_ITK=ON -DUSE_SYSTEM_VTK=ON ${VMTK_SRC}
 make -j${N_PROC}
-
+cd -

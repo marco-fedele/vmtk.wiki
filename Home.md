@@ -22,10 +22,21 @@ Download and install anaconda for Linux from [this link](https://www.anaconda.co
 ## vmtk
 Make sure you have a [GitHub](https://github.com/) account [configured with SSH key](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh).
 
-Save [this bash script](files/install_vmtk.sh "install_vmtk.sh") as `install_vmtk.sh` and, optionally editing the first lines, run it with the command:
-``source install_vmtk.sh``.
-This will create a conda environment named _vmtk_ and will add the alias ``loadvmtk`` to your _.bashrc_ file to configure your shell to use vmtk.
+Create a conda environment where to build and use vmtk:
+```
+VMTK_CONDA_ENV=vmtk
+conda install anaconda-client
+conda update conda anaconda-client
+conda config --set restore_free_channel true
+conda create -n ${VMTK_CONDA_ENV} python=3.6 numpy joblib
+```
 
+Save [this bash script](files/install_vmtk.sh "install_vmtk.sh") as `install_vmtk.sh` and, optionally editing the first lines, run it with the command:
+```
+source install_vmtk.sh
+```
+
+After installing _vmtk_, this script will also add the alias ``loadvmtk`` (if ``VMTK_CONDA_ENV=vmtk``, otherwise ``loadYOUR_CONDA_ENV_NAME``) to your _.bashrc_ file that configures your shell to use vmtk.
 Each time you want to use vmtk on a new shell it is sufficient to run the command ``loadvmtk`` and all the vmtk scripts will be available from any locations.
 
 # Update this vmtk fork
